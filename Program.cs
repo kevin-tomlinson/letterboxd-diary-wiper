@@ -175,6 +175,7 @@ namespace LetterboxdDiaryWiper
                     break;
                 }
                 
+                // Process all entries on the current page
                 foreach (var entryId in entries)
                 {
                     try
@@ -199,12 +200,12 @@ namespace LetterboxdDiaryWiper
                     await Task.Delay(50); // Reduced delay to speed up
                 }
                 
-                pageNum++;
+                
                 
                 // Safety check to prevent infinite loops
-                if (pageNum > 1000)
+                if (deletedCount > 10000)
                 {
-                    Console.WriteLine("\nSafety limit reached (1000 pages). Stopping.");
+                    Console.WriteLine("\nSafety limit reached (10,000 entries). Stopping.");
                     break;
                 }
             }
